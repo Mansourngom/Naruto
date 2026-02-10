@@ -21,7 +21,6 @@ function Hotels() {
   const [hotels, setHotels] = useState(hotelsData);
   const [showForm, setShowForm] = useState(false);
 
-  // Bloquer scroll arrière-plan
   useEffect(() => {
     if (showForm) {
       document.body.classList.add("modal-open");
@@ -131,9 +130,7 @@ function Hotels() {
 
             <label className="image-upload">
               <input type="file" name="image" accept="image/*" hidden />
-              <div className="image-box">
-                📷 Cliquer pour ajouter une image
-              </div>
+              <div className="image-box">📷 Cliquer pour ajouter une image</div>
             </label>
 
             <button type="submit" className="submit-btn">
@@ -190,7 +187,6 @@ function Hotels() {
           gap: 20px;
         }
 
-        /* PREMIUM OVERLAY */
         .modal-overlay {
           position: fixed;
           inset: 0;
@@ -208,9 +204,9 @@ function Hotels() {
           to { opacity: 1; }
         }
 
-        /* PREMIUM MODAL */
         .modal-form {
           width: 750px;
+          max-width: 95%;
           background: white;
           padding: 35px;
           border-radius: 18px;
@@ -220,17 +216,12 @@ function Hotels() {
           position: relative;
           box-shadow: 0 30px 60px rgba(0,0,0,0.2);
           animation: modalPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+          box-sizing: border-box;
         }
 
         @keyframes modalPop {
-          0% {
-            opacity: 0;
-            transform: translateY(40px) scale(0.96);
-          }
-          100% {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
+          0% { opacity: 0; transform: translateY(40px) scale(0.96); }
+          100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .form-title {
@@ -259,11 +250,13 @@ function Hotels() {
 
         .form-group input,
         .form-group select {
+          width: 100%;
           padding: 12px;
           border-radius: 8px;
           border: 1px solid #e5e7eb;
           font-size: 14px;
           transition: 0.2s;
+          box-sizing: border-box;
         }
 
         .form-group input:focus,
@@ -275,6 +268,7 @@ function Hotels() {
 
         .image-box {
           height: 140px;
+          width: 100%;
           border: 2px dashed #d1d5db;
           border-radius: 14px;
           display: flex;
@@ -283,6 +277,7 @@ function Hotels() {
           background: #f9fafb;
           cursor: pointer;
           transition: 0.3s;
+          box-sizing: border-box;
         }
 
         .image-box:hover {
@@ -291,6 +286,7 @@ function Hotels() {
         }
 
         .submit-btn {
+          width: 100%;
           padding: 14px;
           border: none;
           border-radius: 12px;
@@ -326,6 +322,41 @@ function Hotels() {
 
           .form-grid {
             grid-template-columns: 1fr;
+            gap: 15px;
+          }
+
+          .form-group input,
+          .form-group select {
+            padding: 10px;
+            font-size: 14px;
+          }
+
+          .image-box {
+            height: 120px;
+          }
+
+          .form-title {
+            font-size: 20px;
+          }
+
+          .submit-btn {
+            padding: 12px;
+            font-size: 14px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .modal-form {
+            padding: 15px;
+            border-radius: 12px;
+          }
+
+          .image-box {
+            height: 100px;
+          }
+
+          .form-title {
+            font-size: 18px;
           }
         }
       `}</style>

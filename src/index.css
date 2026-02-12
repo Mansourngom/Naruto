@@ -1,4 +1,4 @@
-/* Reset général */
+/* ---------------- RESET ---------------- */
 * {
     margin: 0;
     padding: 0;
@@ -6,61 +6,148 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Corps de la page */
 body {
     background: linear-gradient(135deg, #f0f2f5, #d9e0eb);
     min-height: 100vh;
     color: #1e293b;
 }
 
-/* Root */
 #root {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
+    min-height: 100vh;
 }
 
-/* ---------------- Login ---------------- */
+/* ---------------- APP LAYOUT ---------------- */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+}
 
-/* Container login */
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #3e3a3a;
+    padding: 20px;
+    color: #fff;
+    transition: transform 0.3s ease;
+    height: auto; /* suit le contenu */
+    z-index: 1001;
+}
+
+.sidebar h2 {
+    margin-bottom: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin-bottom: 15px;
+}
+
+.sidebar ul li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #fff;
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Hamburger */
+.hamburger {
+    display: none;
+}
+
+/* Main content */
+.main-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* Overlay pour mobile */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* ---------------- MOBILE ---------------- */
+@media (max-width: 768px) {
+
+    /* Hamburger visible */
+    .hamburger {
+        display: block;
+        position: fixed;
+        top: 15px;
+        left: 15px;
+        z-index: 1102;
+        cursor: pointer;
+    }
+
+    /* Sidebar slide */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+}
+
+/* ---------------- LOGIN ---------------- */
 .login-container {
-    background-color: #ffffff;
+    background-color: #272424;
     padding: 40px 35px;
     border-radius: 16px;
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
     width: 360px;
     text-align: center;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin: auto;
+    margin-top: 100px;
 }
 
-.login-container:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
-}
-
-/* Titre et sous-titre */
 .login-container h2 {
     margin-bottom: 10px;
-    color: #1f2937;
-    font-size: 24px;
+    color: #ffffff;
 }
 
 .login-container p {
     margin-bottom: 25px;
-    color: #6b7280;
-    font-size: 14px;
+    color: #d1d5db;
 }
 
-/* Inputs */
 .login-container input {
     width: 100%;
     padding: 12px;
     margin-bottom: 15px;
     border-radius: 8px;
-    border: 1px solid #d1d5db;
-    font-size: 14px;
-    transition: all 0.2s ease;
+    border: 1px solid #474b51;
+    background-color: #2a2a2a;
+    color: #fff;
 }
 
 .login-container input:focus {
@@ -69,7 +156,6 @@ body {
     box-shadow: 0 0 5px rgba(76, 175, 80, 0.5);
 }
 
-/* Bouton */
 .login-container button {
     width: 100%;
     padding: 12px;
@@ -79,92 +165,49 @@ body {
     border-radius: 8px;
     font-weight: bold;
     cursor: pointer;
-    transition: all 0.3s ease;
 }
 
 .login-container button:hover {
     background-color: #43a047;
 }
 
-/* Lien */
 .login-container p a {
     color: #4caf50;
     text-decoration: underline;
 }
 
-/* ---------------- Dashboard ---------------- */
-
-.dashboard {
-    display: flex;
-    height: 100vh;
-    background: #f4f6f9;
-}
-
-/* Sidebar */
-.sidebar {
-    width: 260px;
-    background: linear-gradient(180deg, #1e293b, #0f172a);
-    color: white;
-    padding: 30px 20px;
-    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
-}
-
-.sidebar h2 {
-    margin-bottom: 35px;
-    font-size: 22px;
-    text-align: center;
-    letter-spacing: 1px;
-}
-
-.sidebar ul {
-    list-style: none;
-}
-
-.sidebar li {
-    padding: 14px 18px;
-    margin-bottom: 10px;
-    border-radius: 10px;
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.sidebar li:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-    transform: translateX(5px);
-}
-
-.sidebar ul ul {
-    margin-left: 15px;
-    list-style-type: circle;
-}
-
-/* Contenu principal */
-.dashboard-content {
-    flex: 1;
-    padding: 35px;
-    overflow-y: auto;
-}
-
-.dashboard-content h1 {
-    margin-bottom: 25px;
-    color: #1e293b;
+/* ---------------- DASHBOARD ---------------- */
+.dashboard-container {
+    padding: 20px;
 }
 
 /* Statistiques */
 .stats {
-    display: flex;
-    gap: 25px;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
     margin-top: 25px;
 }
 
-/* Cartes statistiques */
+@media (max-width: 900px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Stat cards */
 .stat-card {
     background: white;
     padding: 25px;
     width: 220px;
     border-radius: 16px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
@@ -172,7 +215,7 @@ body {
 
 .stat-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
 }
 
 .stat-card h4 {
@@ -189,7 +232,6 @@ body {
     color: #0f172a;
 }
 
-/* Icone stat */
 .stat-icon {
     width: 36px;
     height: 36px;
@@ -202,20 +244,19 @@ body {
     font-size: 18px;
 }
 
-/* ---------------- Hotels ---------------- */
-
+/* ---------------- HOTELS ---------------- */
 .hotel-card {
     width: 250px;
     background: white;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
     transition: all 0.3s ease;
 }
 
 .hotel-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.16);
 }
 
 .hotel-image {
@@ -249,22 +290,4 @@ body {
     font-size: 14px;
     font-weight: bold;
     color: #4caf50;
-}
-
-/* Responsive léger */
-@media (max-width: 1024px) {
-    .dashboard {
-        flex-direction: column;
-    }
-    .sidebar {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-    }
-    .dashboard-content {
-        padding: 20px;
-    }
-    .stats {
-        justify-content: center;
-    }
 }

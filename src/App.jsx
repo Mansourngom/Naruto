@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import Dashboard from "./pages/Dashboard";
 import Hotels from "./pages/Hotels";
@@ -11,6 +11,19 @@ import Register from "./pages/Register";
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
+
+  // Détecte la largeur de l'écran pour le mode mobile
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+      if (window.innerWidth > 768) {
+        setSidebarOpen(false); // fermer sidebar mobile si on passe en desktop
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   return (
     <Router>
@@ -26,7 +39,19 @@ function App() {
           element={
             isLoggedIn ? (
               <div className="app-container">
-                <Sidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
+                <Sidebar
+                  isOpen={sidebarOpen}
+                  setIsOpen={setSidebarOpen}
+                  isMobile={isMobile}
+                />
+
+                {/* Overlay pour mobile */}
+                {isMobile && sidebarOpen && (
+                  <div
+                    className="overlay active"
+                    onClick={() => setSidebarOpen(false)}
+                  ></div>
+                )}
 
                 <div className="main-content">
                   <Routes>
@@ -41,27 +66,6 @@ function App() {
           }
         />
       </Routes>
-
-      <style>
-        {`
-        .app-container {
-          display: flex;
-          min-height: 100vh;
-        }
-
-        .main-content {
-          flex: 1;
-          padding: 20px;
-          transition: margin-left 0.3s ease;
-        }
-
-        @media (max-width: 768px) {
-          .main-content {
-            padding: 15px;
-          }
-        }
-        `}
-      </style>
     </Router>
   );
 }
